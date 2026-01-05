@@ -1,0 +1,193 @@
+<html>
+<head>
+<title>voter awareness website</title>
+<style>
+body{
+ font - size: 5px;
+ font-family: Arial, sans-serif;
+ margin:0;
+ background: #f2f6ff;
+}
+.why-voting{
+  max-width:1200px;
+  margin:40px auto;
+  padding:30px;
+}
+.why-voting h2{
+  margin-bottom:20px;
+}
+.content{
+ display:flex;
+ gap:30px;
+ align-items:center;
+}
+.content img{
+   width:280px;
+   border-radius:6px;
+}
+.text p{
+ margin-bottom:10px;
+ font-size:18px;
+}
+.text ul{
+ margin-left:20px;
+ font-size:18px;
+}
+.btn{
+    background-color:  #038354;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+.btn:hover{
+   background-color: #038354;
+}
+header{
+ background-color:#6B9080;
+ color: white;
+ text-shadow:3px 2px black;
+ text-align:center;
+ padding: 10px;
+ font-size:20px;
+}
+section{
+ padding: 20px;
+ background: #eae3da;
+ margin: 20px auto;
+ width:80%;
+ box-shadow:0 4px 8px rgba(0,0,0,0.1);
+ border-radius:10px;
+}
+a{
+ color:#1a4ed8;
+ font-weight: bold;
+}
+footer{
+  background-color:#6B9080;
+  text-align:center;
+  padding: 10px;
+color : white;
+}
+.vote-info{
+ display:flex;
+ gap:40px;
+ max-width:1000px;
+ margin:50px auto;
+ padding:30px;
+ align-items:center;
+}
+.info-text{
+ flex:1;
+}
+.info-text ul{
+  margin-left:20px;
+  margin-bottom:20px;
+}
+.info-text h2{
+  margin-bottom:10px;
+}
+.vote-image img{
+  width:300px;
+   border-radius:6px;
+}
+</style>
+<script>
+function checkAnswer(answer){
+  const result= document.getElementById("quizResult");
+  if(answer === "correct"){
+    result.innerHTML = "Correct! you are a responsible voter.";
+    result.style.color = "green";
+  } else{
+      result.innerHTML = "Incorrect. Please learn and vote responsibly";
+     result.style.color = "red";
+    }
+}
+function takepledge(){
+  document.getElementById("pledgeMsg").innerHTML="Thank you for taking the pledge. Democracy needs you!";
+}
+function showFact(){
+   document.getElementById("factText").innerHTML =" FACT: Every vote counts. Many elections are decided by narrow margins.";
+}
+function checkEligibility(){
+  const age = document.getElementById("age").value;
+ let result = document.getElementById("eligibilityResult");
+ if (age >= 18){
+     result.innerHTML = "You are eligible to vote.";
+     result.style.color = "green";
+  }else{
+    result.innerHTML = "You are not eligible to vote.";
+    result.style.color = "red";
+  }
+}
+</script>
+</head>
+<body>
+<header><h1>Your vote,Your Voice</h1></header>
+<section class="why-voting" align="left">
+<h2>Why Voting is Important?</h2>
+<div class="content"> <img src="IMG_20251229_111844.jpg" border="5"  height="350" width="350" >
+<div class="text">
+<p>Voting allows citizens to choose their leaders and participate actively in democracy</p>
+<ul>
+<li>Choose responsible leaders</li>
+<li>Strengthen democracy</li>
+<li>Make your voice count</li>
+</ul>
+</div>
+</div>
+</section>
+<section class ="vote-info">
+<div class="info-text">
+<h2>Who can Vote?</h2>
+<ul>
+<li>Citizens of India</li>
+<li>18 Years of above</li>
+<li>Registered voter</li>
+</ul>
+<h2>How to Register?</h2>
+<p>Visit official ECI website and fill form 6.</p>
+<a href = "https://voters.eci.gov.in" target="_blank">
+<button  class = "btn">Register here</button>
+</a>
+</div>
+<div class="vote-image"> <img src="1e532c6a4fd9ca2c03ff1b267c282ef2.jpg" align="center" border="5"  height="350" width="350"></div>
+</section>
+<section>
+<h2>Voter Awareness Quiz</h2>
+<p>Q.Who is eligible to vote in india?</p>
+<button class = "btn" onclick="checkAnswer('wrong')">Any Indian resident</button>
+<button class = "btn"  onclick="checkAnswer('correct')">Indian citizen aged 18+</button>
+<button class = "btn"  onclick="checkAnswer('wrong')">Anyone above 21</button>
+<p id="quizResult"></p>
+</section>
+<section>
+  <h2>Voter Pledge</h2>
+  <button  class = "btn" onclick="takepledge()">Pledge to Vote</button>
+  <p id = "pledgeMsg"></p>
+</section>
+<section>
+ <h2>Myth vs Fact</h2>
+ <button class = "btn"  onclick="showFact()">"My vote doesn't matter"</button>
+  <p id="factText"></p>
+</section>
+<section>
+<h2>Check Your Eligibility</h2>
+<input type="number" id="age" placeholder="Enter your age">
+<button  class = "btn" onclick="checkEligibility()">Check</button>
+<p id = "eligibilityResult"></p>
+</section>
+<section>
+<h2>Be an Informed Voter</h2>
+<p>Register , verify your name, and vote responsibly.</p>
+<a href = "https://voters.eci.gov.in" target="_blank">
+<button  class = "btn">Go to ECI Portal</button>
+</a>
+</section>
+<footer>
+<p>@2025 Voter Awarness Initiative</p>
+</footer>
+</body>
+</html>
